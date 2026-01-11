@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Josef Albers</title>
+    
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/styles/atom-one-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/highlight.min.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #111111;
+            --text-main: #e0e0e0;
+            --text-muted: #666;
+            --accent: #00ffaf;  
+            --perm-color: #d8a657; 
+            --size-color: #555;
+            
+            --mono-font: 'JetBrains Mono', monospace;
+            --read-font: 'Inter', sans-serif;
+        }
+
+        body { 
+            font-family: var(--mono-font);
+            background-color: var(--bg); 
+            color: var(--text-main);
+            margin: 0; padding: 0;
+            line-height: 1.5;
+            font-size: 14px;
+        }
+
+        .layout {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            min-height: 100vh;
+            display: flex; flex-direction: column;
+        }
+
+        header {
+            margin-bottom: 30px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #222;
+            display: flex; justify-content: space-between; align-items: flex-end;
+        }
+        
+        .brand { font-weight: 700; font-size: 1.1rem; color: var(--accent); text-decoration: none; }
+        .cursor { display: inline-block; width: 2px; height: 1.2em; background: var(--accent); animation: blink 1s step-end infinite; vertical-align: text-bottom; margin-left: 2px; }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        .bio { font-size: 0.85rem; color: var(--text-muted); margin-top: 4px; }
+        .auth-link { font-size: 0.85rem; color: var(--text-muted); text-decoration: none; }
+        .auth-link:hover { text-decoration: underline; color: var(--text-main); }
+
+        .file-list { display: flex; flex-direction: column; gap: 4px; }
+        .file-entry { display: grid; grid-template-columns: 100px 50px 100px 1fr; align-items: center; text-decoration: none; color: var(--text-main); padding: 4px 0; transition: background 0.1s; }
+        @media (max-width: 600px) { .file-entry { grid-template-columns: 90px 1fr; } .hide-mobile { display: none; } }
+        .file-entry:hover { background: #1a1a1a; }
+        .file-entry:hover .file-name { color: var(--accent); }
+        .perms { color: var(--perm-color); font-size: 0.85rem; }
+        .size  { color: var(--size-color); text-align: right; margin-right: 15px; }
+        .date  { color: var(--text-muted); font-size: 0.85rem; }
+        .file-name { padding-left: 15px; font-weight: 700; color: #ccc; }
+        .ext { color: #444; font-weight: 400; } 
+
+        #content { margin-top: 0px; font-family: var(--read-font); font-size: 1.05rem; }
+        #content h1, #content h2, #content h3 { font-family: var(--mono-font); color: var(--text-main); margin-top: 2.5em; border-bottom: 1px solid #222; }
+        #content h1:first-child { margin-top: 0.5em; } 
+        #content p { margin-bottom: 1.5em; color: #d4d4d8; line-height: 1.7; }
+        
+        pre { background: #282c34; border: 1px solid #333; padding: 15px; border-radius: 4px; overflow-x: auto; font-size: 0.85rem; }
+        code { font-family: var(--mono-font); } 
+        blockquote { border-left: 3px solid var(--accent); padding-left: 15px; color: var(--text-muted); font-family: var(--mono-font); font-size: 0.9rem; }
+        img { max-width: 100%; border: 1px solid #333; margin: 30px auto; display: block; }
+
+        .katex-display {
+            display: block !important;
+            text-align: center !important;
+            margin: 2em auto !important;
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        #comment-section { margin-top: 60px; padding-top: 20px; border-top: 1px dashed #333; }
+        .comment-item { margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid #1a1a1a; }
+        .comment-header { font-size: 0.8rem; color: var(--accent); margin-bottom: 4px; }
+        .comment-body { font-family: var(--read-font); font-size: 0.95rem; color: #ccc; }
+        textarea { width: 100%; background: #000; border: 1px solid #333; color: #ddd; padding: 10px; font-family: var(--mono-font); outline: none; }
+        textarea:focus { border-color: var(--accent); }
+        button { background: transparent; border: 1px solid var(--accent); color: var(--accent); padding: 6px 14px; font-family: var(--mono-font); cursor: pointer; }
+        button:disabled { border-color: #444; color: #444; }
+        .status-badge { font-size: 0.7rem; background: #222; padding: 2px 4px; color: #fc0; margin-left: 5px; }
+    </style>
+</head>
+<body>
+
+<div class="layout">
+
+    <header>
+        <div>
+            <a href="index.html" class="brand">~/visual_block<span class="cursor"></span></a>
+            <div class="bio">total 3 posts</div>
+        </div>
+        <div id="auth-ui">
+            <a href="#" class="auth-link" onclick="toggleAuthModal()">[Login]</a>
+        </div>
+    </header>
+
+    <div id="post-list" class="file-list">
+
+        <a href="?post=matmul_notes.md" class="file-entry">
+            <span class="perms">-rw-r--r--</span>
+            <span class="size hide-mobile">4.1k</span>
+            <span class="date">Jan 12 2026</span>
+            <span class="file-name">Linear Algebra for RNNs & Rep Learning<span class="ext">.md</span></span>
+        </a>
+
+        <a href="?post=sz_notes.md" class="file-entry">
+            <span class="perms">-rw-r--r--</span>
+            <span class="size hide-mobile">4.6k</span>
+            <span class="date">Jan 12 2026</span>
+            <span class="file-name">Seizures & Sleep Disorders<span class="ext">.md</span></span>
+        </a>
+
+        <a href="?post=firebase_minimal_patterns.md" class="file-entry">
+            <span class="perms">-rw-r--r--</span>
+            <span class="size hide-mobile">4.9k</span>
+            <span class="date">Jan 12 2026</span>
+            <span class="file-name">Firebase Minimal Patterns<span class="ext">.md</span></span>
+        </a>
+
+    </div>
+
+    <div id="single-post-view" style="display:none;">
+        <div id="content"></div> 
+        
+        <div id="comment-section">
+            <h3 style="font-size:0.9rem; color:#666; margin-bottom:20px;">>> STDOUT (Comments)</h3>
+            <div id="comments-container">Loading...</div>
+            <div id="write-comment-box" style="margin-top: 30px; display: none;">
+                <textarea id="comment-text" rows="4" placeholder="Input stream..."></textarea>
+                <button id="post-btn" onclick="postComment()">./submit.sh</button>
+            </div>
+            <div id="login-to-comment" style="margin-top: 30px; text-align: center;">
+                <p style="color: var(--text-muted); font-size: 0.9rem;">
+                    [Access Denied] <a href="#" onclick="toggleAuthModal()" style="color: var(--accent);">Login</a> required.
+                </p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.2.0/firebase-app.js";
+    import { getFirestore, collection, getDocs, addDoc, updateDoc, deleteDoc, doc, query, where, orderBy, serverTimestamp, getCountFromServer } from "https://www.gstatic.com/firebasejs/11.2.0/firebase-firestore.js";
+    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.2.0/firebase-auth.js";
+
+    const ADMIN_UID = "LQbyAZL15FNq9KNLs11HjeFKnKq2";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyAXKzZTsBt9LQZz2ah9IBRzWyuSMOeHCF8",
+        authDomain: "htmx-5e52b.firebaseapp.com",
+        projectId: "htmx-5e52b",
+        storageBucket: "htmx-5e52b.firebasestorage.app",
+        messagingSenderId: "955801445157",
+        appId: "1:955801445157:web:60997c1f03452973e9b0cc"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const auth = getAuth();
+
+    const params = new URLSearchParams(window.location.search);
+    const postSlug = params.get("post");
+
+    if (postSlug) {
+        document.getElementById('post-list').style.display = 'none';
+        document.getElementById('single-post-view').style.display = 'block';
+        
+        fetch(`posts/${postSlug}`)
+            .then(res => {
+                if(!res.ok) throw new Error("Not found");
+                return res.text();
+            })
+            .then(md => {
+                const contentDiv = document.getElementById('content');
+                
+                const mathBlocks = [];
+                let protectedMd = md.replace(/\$\$([\s\S]*?)\$\$/g, (match) => {
+                    mathBlocks.push(match);
+                    return `%%%MATH${mathBlocks.length - 1}%%%`;
+                }).replace(/\$([\s\S]*?)\$/g, (match) => {
+                    mathBlocks.push(match);
+                    return `%%%MATH${mathBlocks.length - 1}%%%`;
+                });
+
+                let html = marked.parse(protectedMd);
+
+                mathBlocks.forEach((block, i) => {
+                    html = html.replace(`%%%MATH${i}%%%`, block);
+                });
+
+                contentDiv.innerHTML = html;
+                
+                contentDiv.querySelectorAll('pre code').forEach(el => hljs.highlightElement(el));
+
+                renderMathInElement(contentDiv, {
+                    delimiters: [
+                        {left: '$$', right: '$$', display: true},
+                        {left: '$', right: '$', display: false}
+                    ],
+                    throwOnError: false
+                });
+                
+                loadComments(); 
+            })
+            .catch(() => {
+                document.getElementById('content').innerHTML = "<h1>404</h1><p>File not found.</p>";
+            });
+    }
+
+    onAuthStateChanged(auth, (user) => {
+        const ui = document.querySelector('#auth-ui a');
+        if (user) {
+            ui.textContent = "[Logout: " + user.email.split('@')[0] + "]";
+            ui.onclick = () => signOut(auth);
+            document.getElementById('write-comment-box').style.display = 'block';
+            document.getElementById('login-to-comment').style.display = 'none';
+            if(postSlug) loadComments(); 
+        } else {
+            ui.textContent = "[Login]";
+            ui.onclick = toggleAuthModal;
+            document.getElementById('write-comment-box').style.display = 'none';
+            document.getElementById('login-to-comment').style.display = 'block';
+        }
+    });
+
+    window.toggleAuthModal = async () => {
+        const email = prompt("Enter Email:");
+        if (!email) return;
+        const password = prompt("Enter Password:");
+        if (!password) return;
+        try {
+            await signInWithEmailAndPassword(auth, email, password);
+        } catch (e) {
+            if(confirm("Login failed. Create account?")) {
+                try { await createUserWithEmailAndPassword(auth, email, password); } catch(err) { alert(err.message); }
+            }
+        }
+    };
+
+    async function loadComments() {
+        const container = document.getElementById('comments-container');
+        const user = auth.currentUser;
+        const isAdmin = user && user.uid === ADMIN_UID;
+        container.innerHTML = "<p style='color:#666'>reading stream...</p>";
+
+        try {
+            let q;
+            if (isAdmin) q = query(collection(db, "comments"), where("postSlug", "==", postSlug));
+            else q = query(collection(db, "comments"), where("postSlug", "==", postSlug), where("status", "==", "approved"));
+
+            const snapshot = await getDocs(q);
+            const comments = [];
+            snapshot.forEach(doc => comments.push({ id: doc.id, ...doc.data() }));
+            comments.sort((a, b) => (a.createdAt?.seconds || 0) - (b.createdAt?.seconds || 0));
+
+            container.innerHTML = "";
+            if (comments.length === 0) {
+                container.innerHTML = "<p style='color:#666'>// no_output</p>";
+                if (user && !isAdmin) container.innerHTML += "<p style='font-size:0.8rem; color: #aaa;'>// NOTE: your_input is pending review</p>";
+                return;
+            }
+            comments.forEach(data => renderComment(data.id, data, false, isAdmin));
+        } catch (e) { container.innerHTML = `<p style='color: #d33'>Error: io_failure</p>`; }
+    }
+
+    function renderComment(id, data, isMine, isAdmin) {
+        const container = document.getElementById('comments-container');
+        let statusBadge = data.status === 'pending' ? `<span class="status-badge">PENDING</span>` : "";
+        let adminControls = "";
+        if (isAdmin) {
+             const approveBtn = data.status === 'pending' ? `<button onclick="approveComment('${id}')" style="margin-right:10px; border-color:var(--accent); color:var(--accent);">[EXECUTE]</button>` : "";
+             const deleteBtn = `<button onclick="deleteComment('${id}')" style="border-color:#d33; color:#d33;">[RM]</button>`;
+             
+             adminControls = `<div style="margin-top:5px; text-align:right;">${approveBtn}${deleteBtn}</div>`;
+        }
+        const dateStr = data.createdAt ? new Date(data.createdAt.seconds * 1000).toLocaleDateString() : "now";
+
+        const html = `
+            <div class="comment-item">
+                <div class="comment-header">
+                    usr: ${data.userEmail.split('@')[0]} <span style="color:#666">@ ${dateStr}</span> ${statusBadge}
+                </div>
+                <div class="comment-body">${data.text}</div>
+                ${adminControls}
+            </div>
+        `;
+        container.innerHTML += html;
+    }
+
+    window.postComment = async () => {
+        const user = auth.currentUser;
+        const text = document.getElementById('comment-text').value.trim();
+        const btn = document.getElementById('post-btn');
+        if (!text || !user) return;
+        btn.disabled = true; btn.innerText = "writing...";
+        try {
+            btn.innerText = "checking quota...";
+            const countQuery = query(collection(db, "comments"), where("userId", "==", user.uid));
+            const snapshot = await getCountFromServer(countQuery);
+            if (snapshot.data().count >= 10) throw new Error("Quota exceeded.");
+            await addDoc(collection(db, "comments"), {
+                text: text, postSlug: postSlug, userId: user.uid, userEmail: user.email,
+                status: "pending", createdAt: serverTimestamp()
+            });
+            document.getElementById('comment-text').value = "";
+            loadComments(); 
+            alert("Input received. Status: Pending.");
+        } catch (e) { alert("Error: " + e.message); } 
+        finally { btn.disabled = false; btn.innerText = "./submit.sh"; }
+    };
+
+    window.approveComment = async (id) => {
+        if(!confirm("Execute approval?")) return;
+        try {
+            await updateDoc(doc(db, "comments", id), { status: "approved" });
+            loadComments();
+        } catch(e) { alert("Error: " + e.message); }
+    };
+    window.deleteComment = async (id) => {
+        if(!confirm("CONFIRM DELETION (rm -rf)?")) return;
+        try {
+            await deleteDoc(doc(db, "comments", id));
+            loadComments();
+        } catch(e) { alert("Error: " + e.message); }
+    };
+</script>
+</body>
+</html>
